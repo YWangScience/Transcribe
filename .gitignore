@@ -1,0 +1,12 @@
+.next
+node_modules
+storage
+output
+.playwright-cli
+tsconfig.tsbuildinfo
+*.log
+.env
+.env*.local
+dev.db
+prisma/dev.db
+.DS_Store

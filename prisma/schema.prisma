@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Meeting {
+  id                 String   @id @default(cuid())
+  title              String?
+  originalFileName   String
+  fileName           String
+  filePath           String
+  fileMimeType       String
+  fileSize           Int
+  duration           Float?
+  transcriptionStart Float    @default(0)
+  transcriptionEnd   Float?
+  cutRangesJson      String   @default("[]")
+  status             String   @default("uploaded")
+  errorMessage       String?
+  segmentsJson       String   @default("[]")
+  speakerMappingJson String   @default("{}")
+  summary            String?
+  minutes            String?
+  actionItemsJson    String   @default("[]")
+  customPrompt       String?
+  customOutput       String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model ApiProviderSetting {
+  kind      String   @id
+  apiKey    String?
+  baseUrl   String?
+  model     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
