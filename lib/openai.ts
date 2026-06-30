@@ -24,8 +24,8 @@ const globalForOpenAI = globalThis as unknown as {
 };
 
 const DEFAULT_MODELS: Record<ProviderKind, string> = {
-  transcription: "gpt-4o-transcribe",
-  text: "gpt-5.5"
+  transcription: "gpt-4o-transcribe-diarize",
+  text: "chatgpt-5.5"
 };
 
 function cleanSetting(value?: string | null) {

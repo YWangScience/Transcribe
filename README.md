@@ -38,7 +38,7 @@ Transcribe is a local-first meeting audio workspace for uploading recordings, se
 ### Transcription
 
 - Uses the OpenAI transcription API on the backend only.
-- Default transcription model: `gpt-4o-transcribe`.
+- Default transcription model: `gpt-4o-transcribe-diarize`.
 - Compatible with `whisper-1` or another OpenAI-compatible transcription model.
 - Uses ffmpeg to split audio into smaller chunks when it exceeds the API file size limit.
 - Transcribes each chunk and merges the result back into one structured transcript.
@@ -175,8 +175,8 @@ Priority order:
 - Database: SQLite with Prisma
 - Audio processing: ffmpeg
 - AI API: OpenAI API or OpenAI-compatible APIs
-- Transcription model: `gpt-4o-transcribe` by default
-- Text model: configurable high-quality OpenAI text model
+- Transcription model: `gpt-4o-transcribe-diarize` by default
+- Text model: `chatgpt-5.5` by default, configurable per deployment
 - Document export: TXT, Markdown, DOCX, PDF
 
 ## Requirements
@@ -232,7 +232,7 @@ Optional transcription provider:
 ```env
 OPENAI_TRANSCRIPTION_API_KEY=
 OPENAI_TRANSCRIPTION_BASE_URL=
-OPENAI_TRANSCRIPTION_MODEL=gpt-4o-transcribe
+OPENAI_TRANSCRIPTION_MODEL=gpt-4o-transcribe-diarize
 ```
 
 Optional text provider:
@@ -240,7 +240,7 @@ Optional text provider:
 ```env
 OPENAI_TEXT_API_KEY=
 OPENAI_TEXT_BASE_URL=
-OPENAI_TEXT_MODEL=gpt-4.1
+OPENAI_TEXT_MODEL=chatgpt-5.5
 ```
 
 Example with separate providers:
@@ -248,11 +248,11 @@ Example with separate providers:
 ```env
 OPENAI_TRANSCRIPTION_API_KEY=...
 OPENAI_TRANSCRIPTION_BASE_URL=https://api.openai.com/v1
-OPENAI_TRANSCRIPTION_MODEL=gpt-4o-transcribe
+OPENAI_TRANSCRIPTION_MODEL=gpt-4o-transcribe-diarize
 
 OPENAI_TEXT_API_KEY=...
 OPENAI_TEXT_BASE_URL=https://api.openai.com/v1
-OPENAI_TEXT_MODEL=gpt-4.1
+OPENAI_TEXT_MODEL=chatgpt-5.5
 ```
 
 `OPENAI_TRANSCRIPTION_MODEL=whisper-1` is also supported through the same transcription route.
