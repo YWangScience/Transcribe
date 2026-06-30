@@ -4,6 +4,16 @@ A Grossmann Center Project for ICRANet Meetings.
 
 Transcribe is a local-first meeting audio workspace for uploading recordings, selecting and cutting audio ranges, transcribing speech, editing structured transcripts, mapping speaker names, drafting meeting documents, and exporting the final record.
 
+## Screenshots
+
+### Audio Editing Workspace
+
+![Audio editing workspace](screenshot/Screenshot-editor.jpg)
+
+### Transcript and Document Workspace
+
+![Transcript and document workspace](screenshot/Screenshot-text.jpg)
+
 ## Current Features
 
 ### Audio Upload
